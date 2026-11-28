@@ -98,7 +98,7 @@ La primera ejecución del workflow (`46110015420`) falló porque se lanzó antes
 de que el secreto `GL_TOKEN` existiera; se reintentó una vez creado el secreto
 y terminó correctamente.
 
-Comprobación final:
+Comprobación al terminar las pruebas:
 
 ```console
 $ git fetch origin main && git fetch gitlab main
@@ -108,7 +108,15 @@ $ echo "GitLab : $(git rev-parse gitlab/main)"
 GitLab : 105fb1cd6280ad1cf1eb356402211e98564d6878
 ```
 
-**ESPEJO OK**: `origin/main` y `gitlab/main` apuntan al mismo commit.
+**ESPEJO OK**: `origin/main` y `gitlab/main` apuntaban al mismo commit. Tras la
+posterior actualización de esta documentación se repitió la comprobación y
+ambos repositorios siguen apuntando al mismo hash. La orden para verificarlo en
+cualquier momento es:
+
+```bash
+git fetch origin main && git fetch gitlab main
+test "$(git rev-parse origin/main)" = "$(git rev-parse gitlab/main)" && echo "ESPEJO OK"
+```
 
 ### Trazas de prueba
 
