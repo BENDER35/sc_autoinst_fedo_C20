@@ -95,3 +95,4 @@ git push gitlab fix-mirror:main
 ```
 
 No uses `--force` salvo que hayas confirmado que un lado está corrupto.
+2026-11-28T06:00:41+01:00 prueba github -> gitlab
