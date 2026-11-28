@@ -1,0 +1,3150 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "generatedAt": "2026-11-28",
+  "targetSystem": "Fedora Linux (cualquier entorno de escritorio: GNOME, KDE Plasma, XFCE, LXQt, sway, i3, sin DE)",
+  "sourceSystem": {
+    "os": "Ubuntu 26.04.1 LTS (Resolute Raccoon)",
+    "arch": "x86_64",
+    "inventoryFile": "inventory-linux.json",
+    "detectedPackages": {
+      "aptManual": 521,
+      "snaps": 25,
+      "flatpaks": 54,
+      "desktopEntries": 248,
+      "brewLeaves": 14,
+      "pipx": 13
+    },
+    "criteria": "Se inventariaron las aplicaciones de usuario (entradas .desktop, Flatpak, Snap, /opt, pipx y binarios locales) y las herramientas CLI relevantes. Las bibliotecas del sistema y dependencias no se incluyen: macOS las aporta o las gestiona Homebrew."
+  },
+  "defaults": {
+    "volume": "/",
+    "reserveGB": 15,
+    "managerOrder": [
+      "dnf",
+      "flatpak"
+    ],
+    "categories": [
+      "Navegacion",
+      "Comunicacion",
+      "Multimedia",
+      "Productividad",
+      "Desarrollo",
+      "Redes",
+      "Juegos",
+      "Sistema"
+    ]
+  },
+  "legend": {
+    "action": "install = se instala; native = Fedora ya lo incluye o equivalente del sistema; manual = requiere repo externo o intervencion; skip = no aplica o se sustituye",
+    "sizeMB": "Espacio instalado estimado (no el tamano de la descarga)",
+    "dnf": "Lista de paquetes RPM que se instalan con dnf",
+    "flatpak": "ID de aplicacion de Flathub",
+    "optional": "true = solo se instala con --include-optional",
+    "arch": "any | x86_64 | arm64"
+  },
+  "apps": [
+    {
+      "id": "firefox",
+      "name": "Mozilla Firefox",
+      "origin": "Snap: firefox",
+      "fedoraName": "Mozilla Firefox",
+      "category": "Navegacion",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": [
+        "firefox"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "origin": "APT: google-chrome-stable",
+      "fedoraName": "Google Chrome",
+      "category": "Navegacion",
+      "action": "manual",
+      "sizeMB": 450,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Google Chrome no esta en los repos de Fedora: anade el repo oficial de Google o descarga el RPM."
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "origin": "APT: brave-browser; /opt/brave.com",
+      "fedoraName": "Brave",
+      "category": "Navegacion",
+      "action": "manual",
+      "sizeMB": 400,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Brave requiere su repositorio oficial: sudo dnf config-manager --add-repo https://brave.com/rpm/brave.repo"
+    },
+    {
+      "id": "opera",
+      "name": "Opera",
+      "origin": "APT: opera-stable",
+      "fedoraName": "Opera",
+      "category": "Navegacion",
+      "action": "manual",
+      "sizeMB": 350,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Opera requiere su repositorio oficial o el RPM de opera.com."
+    },
+    {
+      "id": "librewolf",
+      "name": "LibreWolf",
+      "origin": "APT: librewolf",
+      "fedoraName": "LibreWolf",
+      "category": "Navegacion",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": null,
+      "flatpak": "io.gitlab.librewolf-community",
+      "arch": "any",
+      "optional": false,
+      "notes": "LibreWolf se instala desde Flathub."
+    },
+    {
+      "id": "waterfox",
+      "name": "Waterfox",
+      "origin": "Flatpak: Waterfox",
+      "fedoraName": "Waterfox",
+      "category": "Navegacion",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": null,
+      "flatpak": "net.waterfox.waterfox",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "tor-browser",
+      "name": "Tor Browser",
+      "origin": "APT: torbrowser-launcher",
+      "fedoraName": "Tor Browser",
+      "category": "Navegacion",
+      "action": "manual",
+      "sizeMB": 250,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Tor Browser no se distribuye en Flathub de forma oficial: descargalo desde torproject.org."
+    },
+    {
+      "id": "google-earth",
+      "name": "Google Earth Pro",
+      "origin": "APT: google-earth-pro-stable",
+      "fedoraName": "Google Earth Pro",
+      "category": "Navegacion",
+      "action": "manual",
+      "sizeMB": 300,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Google Earth Pro requiere el RPM oficial de Google."
+    },
+    {
+      "id": "httrack",
+      "name": "HTTrack Website Copier",
+      "origin": "APT: httrack, webhttrack",
+      "fedoraName": "HTTrack Website Copier",
+      "category": "Navegacion",
+      "action": "install",
+      "sizeMB": 40,
+      "dnf": [
+        "httrack"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "La interfaz web WebHTTrack no se instala: se usa el motor con CLI."
+    },
+    {
+      "id": "gnome-web",
+      "name": "GNOME Web (Epiphany)",
+      "origin": "Flatpak: Web",
+      "fedoraName": "GNOME Web (Epiphany)",
+      "category": "Navegacion",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "epiphany"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Epiphany es el navegador de GNOME; se instala con dnf y funciona tambien en KDE/XFCE/Wayland."
+    },
+    {
+      "id": "midori",
+      "name": "Midori",
+      "origin": "APT: midori; /opt/midori",
+      "fedoraName": "Midori",
+      "category": "Navegacion",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Midori no esta en los repos de Fedora; usa Firefox o compilalo desde el codigo."
+    },
+    {
+      "id": "z-library",
+      "name": "Z-Library (escritorio)",
+      "origin": "APT: z-library; Z-Library.desktop",
+      "fedoraName": "Z-Library (escritorio)",
+      "category": "Navegacion",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Es una aplicacion web: abre el sitio en el navegador."
+    },
+    {
+      "id": "thunderbird",
+      "name": "Mozilla Thunderbird",
+      "origin": "Snap: thunderbird",
+      "fedoraName": "Mozilla Thunderbird",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 250,
+      "dnf": [
+        "thunderbird"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram Desktop",
+      "origin": "Snap: telegram-desktop",
+      "fedoraName": "Telegram Desktop",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 200,
+      "dnf": [
+        "telegram-desktop"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "origin": "APT: signal-desktop; /opt/Signal",
+      "fedoraName": "Signal",
+      "category": "Comunicacion",
+      "action": "manual",
+      "sizeMB": 250,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Signal Desktop requiere el repo firmado de signal.org."
+    },
+    {
+      "id": "element",
+      "name": "Element",
+      "origin": "APT: element-desktop; /opt/Element",
+      "fedoraName": "Element",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 200,
+      "dnf": null,
+      "flatpak": "im.riot.Riot",
+      "arch": "any",
+      "optional": false,
+      "notes": "Cliente Matrix Element. Si el ID cambio en Flathub, busca 'Element'."
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "origin": "APT: discord",
+      "fedoraName": "Discord",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": null,
+      "flatpak": "com.discordapp.Discord",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "origin": "APT: zoom; /opt/zoom",
+      "fedoraName": "Zoom",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": null,
+      "flatpak": "us.zoom.Zoom",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "pidgin",
+      "name": "Pidgin",
+      "origin": "Flatpak: Pidgin",
+      "fedoraName": "Pidgin",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 100,
+      "dnf": [
+        "pidgin"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Disponible como fórmula; requiere XQuartz para algunas interfaces."
+    },
+    {
+      "id": "teamviewer",
+      "name": "TeamViewer",
+      "origin": "APT: teamviewer; /opt/teamviewer",
+      "fedoraName": "TeamViewer",
+      "category": "Comunicacion",
+      "action": "manual",
+      "sizeMB": 200,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "TeamViewer requiere el RPM oficial; el uso comercial necesita licencia."
+    },
+    {
+      "id": "anydesk",
+      "name": "AnyDesk",
+      "origin": "APT: anydesk",
+      "fedoraName": "AnyDesk",
+      "category": "Comunicacion",
+      "action": "manual",
+      "sizeMB": 120,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "AnyDesk requiere el repositorio oficial de anydesk.com."
+    },
+    {
+      "id": "rustdesk",
+      "name": "RustDesk",
+      "origin": "APT: rustdesk",
+      "fedoraName": "RustDesk",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 120,
+      "dnf": null,
+      "flatpak": "com.rustdesk.RustDesk",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "realvnc-viewer",
+      "name": "RealVNC Viewer",
+      "origin": "APT: realvnc-vnc-viewer",
+      "fedoraName": "RealVNC Viewer",
+      "category": "Comunicacion",
+      "action": "manual",
+      "sizeMB": 80,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "RealVNC Viewer: descarga el RPM/deb desde realvnc.com."
+    },
+    {
+      "id": "realvnc-server",
+      "name": "RealVNC Server",
+      "origin": "APT: realvnc-vnc-server",
+      "fedoraName": "RealVNC Server",
+      "category": "Comunicacion",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Fedora incluye TigerVNC como servidor VNC; no hace falta RealVNC Server."
+    },
+    {
+      "id": "warp",
+      "name": "Warp Terminal",
+      "origin": "APT: warp-terminal; /opt/warpdotdev",
+      "fedoraName": "Warp Terminal",
+      "category": "Comunicacion",
+      "action": "manual",
+      "sizeMB": 150,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Warp Terminal no tiene paquete Fedora estable; revisa warp.dev antes de instalar."
+    },
+    {
+      "id": "weylus",
+      "name": "Weylus",
+      "origin": "APT: weylus",
+      "fedoraName": "Weylus",
+      "category": "Comunicacion",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Weylus requiere compilacion o binario publicado; no hay paquete Fedora."
+    },
+    {
+      "id": "kdeconnect",
+      "name": "KDE Connect",
+      "origin": "APT: kdeconnect",
+      "fedoraName": "KDE Connect",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "kdeconnectd"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "KDE Connect funciona en cualquier entorno de escritorio; el demonio es independiente del DE."
+    },
+    {
+      "id": "onboard",
+      "name": "Onboard (teclado en pantalla)",
+      "origin": "APT: onboard",
+      "fedoraName": "Onboard (teclado en pantalla)",
+      "category": "Comunicacion",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "onboard"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "droidcam",
+      "name": "DroidCam",
+      "origin": "APT: droidcam; /usr/local/bin/droidcam",
+      "fedoraName": "DroidCam",
+      "category": "Comunicacion",
+      "action": "manual",
+      "sizeMB": 100,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "DroidCam publica scripts/RPM no oficiales; sigue las instrucciones de la web."
+    },
+    {
+      "id": "vlc",
+      "name": "VLC media player",
+      "origin": "APT: vlc",
+      "fedoraName": "VLC media player",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 250,
+      "dnf": [
+        "vlc"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "obs",
+      "name": "OBS Studio",
+      "origin": "APT: obs-studio",
+      "fedoraName": "OBS Studio",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 400,
+      "dnf": [
+        "obs-studio"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "También sustituye a Kazam y vokoscreenNG."
+    },
+    {
+      "id": "kdenlive",
+      "name": "Kdenlive",
+      "origin": "Flatpak: Kdenlive",
+      "fedoraName": "Kdenlive",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": [
+        "kdenlive"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "openshot",
+      "name": "OpenShot",
+      "origin": "Flatpak: OpenShot Video Editor",
+      "fedoraName": "OpenShot",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": null,
+      "flatpak": "org.openshot.OpenShot",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "shotcut",
+      "name": "Shotcut",
+      "origin": "Flatpak: Shotcut",
+      "fedoraName": "Shotcut",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": null,
+      "flatpak": "org.shotcut.Shotcut",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "audacity",
+      "name": "Audacity",
+      "origin": "Flatpak: Audacity",
+      "fedoraName": "Audacity",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 180,
+      "dnf": [
+        "audacity"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "origin": "APT: ffmpeg; Snap: ffmpeg-2404",
+      "fedoraName": "FFmpeg",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 150,
+      "dnf": [
+        "ffmpeg"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "ffmpeg de Fedora vive en RPM Fusion Free. Habilitalo con --enable-rpmfusion o instala el repo manualmente."
+    },
+    {
+      "id": "kodi",
+      "name": "Kodi",
+      "origin": "Flatpak: Kodi",
+      "fedoraName": "Kodi",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": [
+        "kodi"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "stremio",
+      "name": "Stremio",
+      "origin": "Flatpak: Stremio",
+      "fedoraName": "Stremio",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 200,
+      "dnf": null,
+      "flatpak": "com.stremio.Stremio",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "origin": "APT: spotify-client; /opt/spotify",
+      "fedoraName": "Spotify",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 250,
+      "dnf": null,
+      "flatpak": "com.spotify.Client",
+      "arch": "any",
+      "optional": false,
+      "notes": "Sustituye al TUI ncspot."
+    },
+    {
+      "id": "ncspot",
+      "name": "ncspot",
+      "origin": "Snap: ncspot",
+      "fedoraName": "ncspot",
+      "category": "Multimedia",
+      "action": "manual",
+      "sizeMB": 20,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "ncspot no tiene paquete Fedora estable: cargo install ncspot o usa la version de Snap desde Flatpak si existe."
+    },
+    {
+      "id": "jdownloader",
+      "name": "JDownloader",
+      "origin": "Flatpak: JDownloader",
+      "fedoraName": "JDownloader",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 150,
+      "dnf": null,
+      "flatpak": "org.jdownloader.JDownloader",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "origin": "Pipx: yt-dlp; Flatpak: ytDownloader, Parabolic",
+      "fedoraName": "yt-dlp",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 30,
+      "dnf": [
+        "yt-dlp"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Descargador de vídeo/audio en CLI; sustituye a youtube-dl."
+    },
+    {
+      "id": "open-video-downloader",
+      "name": "Open Video Downloader",
+      "origin": "Open Video Downloader.desktop",
+      "fedoraName": "Open Video Downloader",
+      "category": "Multimedia",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Sustituido por yt-dlp/JDownloader."
+    },
+    {
+      "id": "blanket",
+      "name": "Blanket (sonido ambiental)",
+      "origin": "Flatpak: Blanket",
+      "fedoraName": "Blanket (sonido ambiental)",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": "com.rafaelmardojai.Blanket",
+      "arch": "any",
+      "optional": false,
+      "notes": "Sin equivalente de escritorio."
+    },
+    {
+      "id": "deemix",
+      "name": "Deemix GUI",
+      "origin": "APT: deemix-gui; /opt/deemix-gui",
+      "fedoraName": "Deemix GUI",
+      "category": "Multimedia",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Deemix no tiene paquete mantenido; usa la version web o compilalo."
+    },
+    {
+      "id": "timidity",
+      "name": "TiMidity++",
+      "origin": "APT: timidity",
+      "fedoraName": "TiMidity++",
+      "category": "Multimedia",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "TiMidity++ depende de repositorios externos en Fedora; usa FluidSynth si solo necesitas MIDI."
+    },
+    {
+      "id": "kazam",
+      "name": "Kazam",
+      "origin": "APT: kazam",
+      "fedoraName": "Kazam",
+      "category": "Multimedia",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Kazam no esta en Fedora reciente; vokoscreenNG es el equivalente instalable."
+    },
+    {
+      "id": "vokoscreen",
+      "name": "vokoscreenNG",
+      "origin": "Flatpak: vokoscreenNG",
+      "fedoraName": "vokoscreenNG",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": "com.github.vkohaupt.vokoscreenNG",
+      "arch": "any",
+      "optional": false,
+      "notes": "Sustituido por OBS Studio."
+    },
+    {
+      "id": "gscan2pdf",
+      "name": "gscan2pdf",
+      "origin": "APT: gscan2pdf",
+      "fedoraName": "gscan2pdf",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "gscan2pdf"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Escaneo y OCR a PDF; requiere escáner compatible con SANE."
+    },
+    {
+      "id": "molotov",
+      "name": "Molotov TV",
+      "origin": "APT: molotov",
+      "fedoraName": "Molotov TV",
+      "category": "Multimedia",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Molotov TV es un servicio web; usalo desde el navegador."
+    },
+    {
+      "id": "spotiflyer",
+      "name": "Spotiflyer",
+      "origin": "/opt/spotiflyer",
+      "fedoraName": "Spotiflyer",
+      "category": "Multimedia",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Spotiflyer es un script de Spotify Connect; usa Spotify oficial."
+    },
+    {
+      "id": "upscayl",
+      "name": "Upscayl",
+      "origin": "Flatpak: Upscayl",
+      "fedoraName": "Upscayl",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 250,
+      "dnf": null,
+      "flatpak": "org.upscayl.Upscayl",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "ruffle",
+      "name": "Ruffle",
+      "origin": "Flatpak: Ruffle",
+      "fedoraName": "Ruffle",
+      "category": "Multimedia",
+      "action": "install",
+      "sizeMB": 60,
+      "dnf": null,
+      "flatpak": "rs.ruffle.Ruffle",
+      "arch": "any",
+      "optional": false,
+      "notes": "Emulador de Flash; sustituye a la antigua Flash Player."
+    },
+    {
+      "id": "libreoffice",
+      "name": "LibreOffice",
+      "origin": "APT: libreoffice-help-es, libreoffice-l10n-es",
+      "fedoraName": "LibreOffice",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 500,
+      "dnf": [
+        "libreoffice"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Instala también los paquetes de idioma español si los necesitas: libreoffice-langpack-es."
+    },
+    {
+      "id": "calibre",
+      "name": "calibre",
+      "origin": "APT: calibre",
+      "fedoraName": "calibre",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 350,
+      "dnf": [
+        "calibre"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "keepassxc",
+      "name": "KeePassXC",
+      "origin": "APT: keepassxc",
+      "fedoraName": "KeePassXC",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 80,
+      "dnf": [
+        "keepassxc"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "poppler",
+      "name": "Poppler (pdfinfo, pdftotext)",
+      "origin": "APT: xpdf",
+      "fedoraName": "Poppler (pdfinfo, pdftotext)",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 30,
+      "dnf": [
+        "poppler-utils"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Sustituye a xpdf en CLI."
+    },
+    {
+      "id": "okular",
+      "name": "Okular",
+      "origin": "Flatpak: Okular",
+      "fedoraName": "Okular",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "okular"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Visor nativo de PDF; para CLI se instala poppler."
+    },
+    {
+      "id": "pdftk",
+      "name": "pdftk-java",
+      "origin": "APT: pdftk-java",
+      "fedoraName": "pdftk-java",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 40,
+      "dnf": [
+        "pdftk-java"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "pdfmix",
+      "name": "PDF Mix Tool",
+      "origin": "Flatpak: PDF Mix Tool",
+      "fedoraName": "PDF Mix Tool",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": "eu.scarpetta.PDFMixTool",
+      "arch": "any",
+      "optional": false,
+      "notes": "Equivalente nativo: combinar archivos en Preview."
+    },
+    {
+      "id": "jsignpdf",
+      "name": "JSignPdf",
+      "origin": "Flatpak: JSignPdf",
+      "fedoraName": "JSignPdf",
+      "category": "Productividad",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "JSignPdf esta en un repositorio Flatpak externo; anade el remote o descarga el JAR desde signdocumentos."
+    },
+    {
+      "id": "filezilla",
+      "name": "FileZilla",
+      "origin": "APT: filezilla",
+      "fedoraName": "FileZilla",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 60,
+      "dnf": [
+        "filezilla"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Cliente FTP/SFTP/WebDAV nativo en Fedora, sin dependencia de escritorio."
+    },
+    {
+      "id": "bleachbit",
+      "name": "BleachBit",
+      "origin": "APT: bleachbit",
+      "fedoraName": "BleachBit",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "bleachbit"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Limpieza de sistema; equivalente a las utilidades de limpieza de macOS."
+    },
+    {
+      "id": "gparted",
+      "name": "GParted",
+      "origin": "APT: gparted",
+      "fedoraName": "GParted",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "gparted"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Editor de particiones; se instala desde dnf en cualquier escritorio."
+    },
+    {
+      "id": "parted",
+      "name": "parted, fdisk, gdisk",
+      "origin": "APT: parted, fdisk",
+      "fedoraName": "parted, fdisk, gdisk",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "parted",
+        "gdisk"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Particionamiento desde terminal, independiente del escritorio."
+    },
+    {
+      "id": "timeshift",
+      "name": "Snapper (equivalente a Timeshift)",
+      "origin": "APT: timeshift",
+      "fedoraName": "Snapper (equivalente a Timeshift)",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "snapper"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Timeshift no esta en Fedora; se instala Snapper para instantaneas Btrfs."
+    },
+    {
+      "id": "seahorse",
+      "name": "Seahorse",
+      "origin": "APT: seahorse",
+      "fedoraName": "Seahorse",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "seahorse"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "variety",
+      "name": "Variety",
+      "origin": "APT: variety",
+      "fedoraName": "Variety",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "variety"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "sweeper",
+      "name": "Sweeper",
+      "origin": "APT: sweeper",
+      "fedoraName": "Sweeper",
+      "category": "Productividad",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Sustituido por BleachBit para limpieza de sistema."
+    },
+    {
+      "id": "abiword",
+      "name": "AbiWord",
+      "origin": "APT: abiword",
+      "fedoraName": "AbiWord",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "abiword"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Procesador de texto ligero; alternativa a LibreOffice Writer."
+    },
+    {
+      "id": "gnumeric",
+      "name": "Gnumeric",
+      "origin": "APT: gnumeric",
+      "fedoraName": "Gnumeric",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "gnumeric"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Hoja de cálculo ligera; alternativa a LibreOffice Calc."
+    },
+    {
+      "id": "simple-scan",
+      "name": "Simple Scan",
+      "origin": "APT: simple-scan",
+      "fedoraName": "Simple Scan",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "simple-scan"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "autofirma",
+      "name": "AutoFirma / Configurador FNMT",
+      "origin": "APT: autofirma, configuradorfnmt",
+      "fedoraName": "AutoFirma / Configurador FNMT",
+      "category": "Productividad",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "AutoFirma/Configurador FNMT no tiene paquete Fedora; descarga el JAR oficial de la FNMT."
+    },
+    {
+      "id": "passes",
+      "name": "Passes",
+      "origin": "Flatpak: Pases",
+      "fedoraName": "Passes",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": "me.sanchezrodriguez.passes",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "impression",
+      "name": "Impression",
+      "origin": "Flatpak: Impresión",
+      "fedoraName": "Impression",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": "io.gitlab.adhami3310.Impression",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "save-desktop",
+      "name": "Save Desktop",
+      "origin": "Flatpak: Save Desktop",
+      "fedoraName": "Save Desktop",
+      "category": "Productividad",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": "io.github.vikdevelop.SaveDesktop",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "xcode-clt",
+      "name": "Xcode Command Line Tools",
+      "origin": "Requisito de Homebrew",
+      "fedoraName": "Xcode Command Line Tools",
+      "category": "Desarrollo",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Es exclusivo de macOS. En Fedora equivalen gcc, make y el grupo Development Tools."
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "origin": "APT: git",
+      "fedoraName": "Git",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 100,
+      "dnf": [
+        "git"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "gh",
+      "name": "GitHub CLI",
+      "origin": "APT: gh",
+      "fedoraName": "GitHub CLI",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 50,
+      "dnf": [
+        "gh"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "glab",
+      "name": "GitLab CLI",
+      "origin": "APT: glab",
+      "fedoraName": "GitLab CLI",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 50,
+      "dnf": [
+        "glab"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell 7",
+      "origin": "APT: powershell",
+      "fedoraName": "PowerShell 7",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 200,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "PowerShell requiere el repositorio de Microsoft para Fedora."
+    },
+    {
+      "id": "dotnet-sdk",
+      "name": ".NET SDK",
+      "origin": "APT: dotnet-sdk-10.0",
+      "fedoraName": ".NET SDK",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 1200,
+      "dnf": [
+        "dotnet-sdk-10.0"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Si la version 10.0 no esta en tu Fedora, instala la disponible desde Microsoft."
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "origin": "APT: golang-go, golang-1.26",
+      "fedoraName": "Go",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": [
+        "golang"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "origin": "APT: rustc, rustfmt",
+      "fedoraName": "Rust",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 250,
+      "dnf": [
+        "rust",
+        "cargo"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "rustup instala la toolchain estable; equivalente a rustc + rustfmt."
+    },
+    {
+      "id": "python",
+      "name": "Python 3",
+      "origin": "APT: python3, python3-pip, python3-venv",
+      "fedoraName": "Python 3",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 150,
+      "dnf": [
+        "python3",
+        "python3-pip"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Incluye pip y venv."
+    },
+    {
+      "id": "pipx",
+      "name": "pipx",
+      "origin": "APT: pipx",
+      "fedoraName": "pipx",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "pipx"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Gestor usado por el script para las herramientas Python."
+    },
+    {
+      "id": "cmake",
+      "name": "CMake",
+      "origin": "APT: cmake",
+      "fedoraName": "CMake",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 100,
+      "dnf": [
+        "cmake"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "make",
+      "name": "GNU Make",
+      "origin": "APT: make",
+      "fedoraName": "GNU Make",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "make"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "gcc",
+      "name": "GCC",
+      "origin": "APT: gcc, g++, build-essential",
+      "fedoraName": "GCC",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 200,
+      "dnf": [
+        "gcc",
+        "gcc-c++"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Apple Clang ya viene con Xcode CLT; GCC es el equivalente a gcc/g++."
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja",
+      "origin": "APT: ninja-build",
+      "fedoraName": "Ninja",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "ninja-build"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "meson",
+      "name": "Meson",
+      "origin": "APT: meson",
+      "fedoraName": "Meson",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 30,
+      "dnf": [
+        "meson"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "autoconf",
+      "name": "Autoconf",
+      "origin": "APT: autoconf",
+      "fedoraName": "Autoconf",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "autoconf"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "automake",
+      "name": "Automake",
+      "origin": "APT: automake",
+      "fedoraName": "Automake",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "automake"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "libtool",
+      "name": "Libtool",
+      "origin": "APT: libtool",
+      "fedoraName": "Libtool",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "libtool"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "pkgconf",
+      "name": "pkgconf",
+      "origin": "APT: pkg-config, pkgconf",
+      "fedoraName": "pkgconf",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "pkgconf-pkg-config"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "swig",
+      "name": "SWIG",
+      "origin": "APT: swig",
+      "fedoraName": "SWIG",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 30,
+      "dnf": [
+        "swig"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "xmlto",
+      "name": "xmlto",
+      "origin": "APT: xmlto",
+      "fedoraName": "xmlto",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "xmlto"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "psutils",
+      "name": "PSUtils",
+      "origin": "APT: psutils; Linuxbrew: psutils",
+      "fedoraName": "PSUtils",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "psutils"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "origin": "APT: mono-devel, mono-runtime",
+      "fedoraName": "Mono",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 200,
+      "dnf": [
+        "mono-devel"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Runtime y compilador Mono; el runtime gráfico se instala con mono-complete si hace falta."
+    },
+    {
+      "id": "packer",
+      "name": "HashiCorp Packer",
+      "origin": "APT: packer; ~/.local/bin/packer",
+      "fedoraName": "HashiCorp Packer",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 100,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Packer requiere el repositorio de HashiCorp."
+    },
+    {
+      "id": "vagrant",
+      "name": "Vagrant",
+      "origin": "APT: vagrant; /opt/vagrant",
+      "fedoraName": "Vagrant",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 250,
+      "dnf": [
+        "vagrant"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "docker-desktop",
+      "name": "Docker Desktop",
+      "origin": "APT: docker-ce, docker-desktop; /opt/docker-desktop",
+      "fedoraName": "Docker Desktop",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 1800,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Docker Desktop para Linux tiene RPM propio; alternativa Fedora: podman."
+    },
+    {
+      "id": "virtualbox",
+      "name": "VirtualBox",
+      "origin": "APT: virtualbox",
+      "fedoraName": "VirtualBox",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 600,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "VirtualBox requiere RPM Fusion y el repo de Oracle; el script puede habilitar RPM Fusion con --enable-rpmfusion pero el RPM de Oracle se descarga aparte."
+    },
+    {
+      "id": "utm",
+      "name": "UTM",
+      "origin": "APT: qemu-system, virt-manager, gnome-boxes",
+      "fedoraName": "UTM",
+      "category": "Desarrollo",
+      "action": "skip",
+      "sizeMB": 500,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "UTM es exclusivo de macOS; en Fedora usa GNOME Boxes, Virt Manager o QEMU."
+    },
+    {
+      "id": "qemu",
+      "name": "QEMU",
+      "origin": "APT: qemu-system, qemu-utils",
+      "fedoraName": "QEMU",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 300,
+      "dnf": [
+        "qemu",
+        "qemu-kvm"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "CLI; para interfaz gráfica se instala UTM."
+    },
+    {
+      "id": "arm-toolchain",
+      "name": "GCC ARM embedded",
+      "origin": "APT: gcc-arm-none-eabi",
+      "fedoraName": "GCC ARM embedded",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 700,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "gcc-arm-none-eabi no viene en Fedora base; descarga el toolchain desde Arm Developer."
+    },
+    {
+      "id": "cdrdao",
+      "name": "cdrdao",
+      "origin": "APT: cdrdao",
+      "fedoraName": "cdrdao",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "cdrdao"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "k3b",
+      "name": "K3B / Brasero",
+      "origin": "APT: k3b, brasero",
+      "fedoraName": "K3B / Brasero",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "k3b"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Grabación de discos: también disponible Brasero desde dnf."
+    },
+    {
+      "id": "nsis",
+      "name": "NSIS",
+      "origin": "APT: nsis",
+      "fedoraName": "NSIS",
+      "category": "Desarrollo",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "NSIS crea instaladores de Windows; no es necesario en Fedora."
+    },
+    {
+      "id": "wine",
+      "name": "Wine / Bottles / Lutris / Protontricks",
+      "origin": "APT: winehq-devel, winetricks; Flatpak: Bottles, Lutris",
+      "fedoraName": "Wine / Bottles / Lutris / Protontricks",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "wine"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Wine esta en RPM Fusion Free; requiere --enable-rpmfusion."
+    },
+    {
+      "id": "crossover",
+      "name": "CrossOver",
+      "origin": "Equivalente opcional a Wine",
+      "fedoraName": "CrossOver",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 800,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "CrossOver es de pago; descargalo desde CodeWeavers."
+    },
+    {
+      "id": "whisky",
+      "name": "Whisky",
+      "origin": "Equivalente opcional a Bottles",
+      "fedoraName": "Whisky",
+      "category": "Desarrollo",
+      "action": "skip",
+      "sizeMB": 300,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Whisky es exclusivo de macOS; en Fedora usa Wine o Bottles desde RPM Fusion."
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "origin": "/usr/local/bin/ollama",
+      "fedoraName": "Ollama",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 500,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Ollama se instala con su script oficial: curl -fsSL https://ollama.com/install.sh | sh."
+    },
+    {
+      "id": "scrcpy",
+      "name": "scrcpy",
+      "origin": "/usr/local/bin/scrcpy",
+      "fedoraName": "scrcpy",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "scrcpy"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Controlar Android por USB/Wi-Fi."
+    },
+    {
+      "id": "packettracer",
+      "name": "Cisco Packet Tracer",
+      "origin": "/opt/pt/packettracer.AppImage",
+      "fedoraName": "Cisco Packet Tracer",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Cisco Packet Tracer requiere cuenta Cisco y descarga manual."
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "origin": "Linuxbrew: aider",
+      "fedoraName": "Aider",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 30,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install aider-chat."
+    },
+    {
+      "id": "gamdl",
+      "name": "gamdl",
+      "origin": "Linuxbrew: gamdl",
+      "fedoraName": "gamdl",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 20,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install gamdl."
+    },
+    {
+      "id": "msdl",
+      "name": "msdl",
+      "origin": "Linuxbrew: msdl-cli",
+      "fedoraName": "msdl",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 20,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install msdl."
+    },
+    {
+      "id": "streamrip",
+      "name": "streamrip",
+      "origin": "Linuxbrew: streamrip",
+      "fedoraName": "streamrip",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 20,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install streamrip."
+    },
+    {
+      "id": "theharvester",
+      "name": "theHarvester",
+      "origin": "Linuxbrew: theharvester",
+      "fedoraName": "theHarvester",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 20,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install theHarvester."
+    },
+    {
+      "id": "calcure",
+      "name": "Calcure",
+      "origin": "Pipx: calcure",
+      "fedoraName": "Calcure",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install calcure."
+    },
+    {
+      "id": "gallery-dl",
+      "name": "gallery-dl",
+      "origin": "Pipx: gallery-dl",
+      "fedoraName": "gallery-dl",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "gallery-dl"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "internetarchive",
+      "name": "Internet Archive CLI",
+      "origin": "Pipx: internetarchive",
+      "fedoraName": "Internet Archive CLI",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install internetarchive."
+    },
+    {
+      "id": "visidata",
+      "name": "VisiData",
+      "origin": "Pipx: visidata",
+      "fedoraName": "VisiData",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "visidata"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "svtplay-dl",
+      "name": "svtplay-dl",
+      "origin": "Pipx: svtplay-dl",
+      "fedoraName": "svtplay-dl",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install svtplay-dl."
+    },
+    {
+      "id": "sherlock",
+      "name": "Sherlock",
+      "origin": "Pipx: sherlock-project",
+      "fedoraName": "Sherlock",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install sherlock-project."
+    },
+    {
+      "id": "ddgs",
+      "name": "ddgs",
+      "origin": "Pipx: ddgs",
+      "fedoraName": "ddgs",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install ddgs."
+    },
+    {
+      "id": "spotdl",
+      "name": "spotdl",
+      "origin": "Pipx: spotdl",
+      "fedoraName": "spotdl",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install spotdl."
+    },
+    {
+      "id": "pdf2docx",
+      "name": "pdf2docx",
+      "origin": "Pipx: pdf2docx",
+      "fedoraName": "pdf2docx",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 20,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install pdf2docx."
+    },
+    {
+      "id": "onionsearch",
+      "name": "onionsearch",
+      "origin": "Pipx: onionsearch",
+      "fedoraName": "onionsearch",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install onionsearch."
+    },
+    {
+      "id": "youtube-dl",
+      "name": "youtube-dl",
+      "origin": "Pipx: youtube-dl",
+      "fedoraName": "youtube-dl",
+      "category": "Desarrollo",
+      "action": "skip",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Sustituido por yt-dlp, que si esta en Fedora."
+    },
+    {
+      "id": "twitch-dl",
+      "name": "twitch-dl",
+      "origin": "Pipx: twitch-dl",
+      "fedoraName": "twitch-dl",
+      "category": "Desarrollo",
+      "action": "manual",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Herramienta Python: pipx install twitch-dl."
+    },
+    {
+      "id": "topgrade",
+      "name": "topgrade",
+      "origin": "APT: topgrade",
+      "fedoraName": "topgrade",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "topgrade"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "origin": "APT: jq",
+      "fedoraName": "jq",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "jq"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "El propio script lo instala para leer el catálogo."
+    },
+    {
+      "id": "shellcheck",
+      "name": "ShellCheck",
+      "origin": "APT: shellcheck",
+      "fedoraName": "ShellCheck",
+      "category": "Desarrollo",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "ShellCheck"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "wireshark",
+      "name": "Wireshark",
+      "origin": "APT: wireshark",
+      "fedoraName": "Wireshark",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 100,
+      "dnf": [
+        "wireshark"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "CLI e interfaz gráfica se instalan juntos desde dnf; no requiere escritorio concreto."
+    },
+    {
+      "id": "aircrack-ng",
+      "name": "aircrack-ng",
+      "origin": "APT: aircrack-ng",
+      "fedoraName": "aircrack-ng",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 30,
+      "dnf": [
+        "aircrack-ng"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "reaver",
+      "name": "Reaver",
+      "origin": "APT: reaver",
+      "fedoraName": "Reaver",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "reaver"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "wifite",
+      "name": "Wifite",
+      "origin": "APT: wifite",
+      "fedoraName": "Wifite",
+      "category": "Redes",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Wifite no suele estar en Fedora; usa aircrack-ng desde repositorio."
+    },
+    {
+      "id": "cloudflare-warp",
+      "name": "Cloudflare WARP",
+      "origin": "APT: cloudflare-warp",
+      "fedoraName": "Cloudflare WARP",
+      "category": "Redes",
+      "action": "manual",
+      "sizeMB": 100,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "WARP requiere el repositorio oficial de Cloudflare."
+    },
+    {
+      "id": "windscribe",
+      "name": "Windscribe",
+      "origin": "/opt/windscribe",
+      "fedoraName": "Windscribe",
+      "category": "Redes",
+      "action": "manual",
+      "sizeMB": 100,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Windscribe publica RPM propio en windscribe.com."
+    },
+    {
+      "id": "sshfs",
+      "name": "SSHFS",
+      "origin": "APT: sshfs (macOS: macFUSE)",
+      "fedoraName": "SSHFS",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "fuse-sshfs"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Instalar macFUSE desde macfuse.dev y después `brew install sshfs`."
+    },
+    {
+      "id": "speedtest",
+      "name": "speedtest-cli",
+      "origin": "APT: speedtest-cli",
+      "fedoraName": "speedtest-cli",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "speedtest-cli"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "curl",
+      "name": "curl",
+      "origin": "APT: curl",
+      "fedoraName": "curl",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "curl"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "wget",
+      "name": "wget",
+      "origin": "APT: wget",
+      "fedoraName": "wget",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "wget"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "aria2",
+      "name": "aria2",
+      "origin": "APT: aria2",
+      "fedoraName": "aria2",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "aria2"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "rsync",
+      "name": "rsync",
+      "origin": "APT: rsync",
+      "fedoraName": "rsync",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "rsync"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "openssh-server",
+      "name": "Servidor SSH",
+      "origin": "APT: openssh-server",
+      "fedoraName": "Servidor SSH",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "openssh-server"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Activar en Ajustes del sistema > General > Compartir."
+    },
+    {
+      "id": "xrdp",
+      "name": "xrdp",
+      "origin": "APT: xrdp",
+      "fedoraName": "xrdp",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "xrdp"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Servidor RDP para acceder desde Windows; funciona con cualquier escritorio."
+    },
+    {
+      "id": "samba",
+      "name": "Samba / smbclient",
+      "origin": "APT: samba, smbclient",
+      "fedoraName": "Samba / smbclient",
+      "category": "Redes",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "samba",
+        "samba-client"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "waydroid",
+      "name": "Waydroid",
+      "origin": "Waydroid.desktop",
+      "fedoraName": "Waydroid",
+      "category": "Redes",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Waydroid no esta en Fedora base; requiere modulo kernel y sesion Wayland compatible."
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "origin": "APT: steam-launcher; steam.desktop",
+      "fedoraName": "Steam",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 500,
+      "dnf": [
+        "steam"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Steam requiere RPM Fusion Free o el repo oficial de Steam."
+    },
+    {
+      "id": "dosbox",
+      "name": "DOSBox",
+      "origin": "APT: dosbox; ~/.local/bin/dosbox-x",
+      "fedoraName": "DOSBox",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "dosbox"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "dosbox-x",
+      "name": "DOSBox-X",
+      "origin": "Flatpak: DOSBox-X",
+      "fedoraName": "DOSBox-X",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 30,
+      "dnf": null,
+      "flatpak": "com.dosbox_x.DOSBox-X",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "gzdoom",
+      "name": "GZDoom",
+      "origin": "APT: gzdoom",
+      "fedoraName": "GZDoom",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 80,
+      "dnf": [
+        "gzdoom"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "Puede requerir RPM Fusion segun la version de Fedora."
+    },
+    {
+      "id": "chocolate-doom",
+      "name": "Chocolate Doom",
+      "origin": "APT: chocolate-doom",
+      "fedoraName": "Chocolate Doom",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "chocolate-doom"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "zandronum",
+      "name": "Zandronum",
+      "origin": "APT: zandronum",
+      "fedoraName": "Zandronum",
+      "category": "Juegos",
+      "action": "manual",
+      "sizeMB": 100,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Zandronum no tiene paquete Fedora estable; usa GZDoom o descargalo."
+    },
+    {
+      "id": "xonotic",
+      "name": "Xonotic",
+      "origin": "Flatpak: Xonotic",
+      "fedoraName": "Xonotic",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 150,
+      "dnf": null,
+      "flatpak": "org.xonotic.Xonotic",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "retroarch",
+      "name": "RetroArch",
+      "origin": "Flatpak: RetroArch",
+      "fedoraName": "RetroArch",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 150,
+      "dnf": null,
+      "flatpak": "org.libretro.RetroArch",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "ppsspp",
+      "name": "PPSSPP",
+      "origin": "Flatpak: PPSSPP",
+      "fedoraName": "PPSSPP",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 150,
+      "dnf": null,
+      "flatpak": "org.ppsspp.PPSSPP",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "mupen64plus",
+      "name": "Mupen64Plus",
+      "origin": "APT: mupen64plus, mupen64plus-qt",
+      "fedoraName": "Mupen64Plus",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 50,
+      "dnf": [
+        "mupen64plus"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "scummvm",
+      "name": "ScummVM",
+      "origin": "APT: scummvm (dependencia)",
+      "fedoraName": "ScummVM",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 60,
+      "dnf": [
+        "scummvm"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "86box",
+      "name": "86Box",
+      "origin": "Flatpak: 86Box",
+      "fedoraName": "86Box",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 100,
+      "dnf": null,
+      "flatpak": "net._86box._86Box",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "heroic",
+      "name": "Heroic Games Launcher",
+      "origin": "Flatpak: Heroic",
+      "fedoraName": "Heroic Games Launcher",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 200,
+      "dnf": null,
+      "flatpak": "com.heroicgameslauncher.hgl",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "freeciv",
+      "name": "Freeciv",
+      "origin": "Flatpak: Freeciv Qt",
+      "fedoraName": "Freeciv",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 80,
+      "dnf": null,
+      "flatpak": "org.freeciv.qt",
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "doomseeker",
+      "name": "Doomseeker",
+      "origin": "APT: doomseeker",
+      "fedoraName": "Doomseeker",
+      "category": "Juegos",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Descarga desde doomseeker.com; no hay paquete Fedora."
+    },
+    {
+      "id": "ecwolf",
+      "name": "ECWolf",
+      "origin": "APT: ecwolf",
+      "fedoraName": "ECWolf",
+      "category": "Juegos",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "ECWolf puede compilarse; no hay paquete estable en Fedora."
+    },
+    {
+      "id": "openarena",
+      "name": "OpenArena",
+      "origin": "APT: openarena",
+      "fedoraName": "OpenArena",
+      "category": "Juegos",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Usa Flatpak si esta disponible o descarga desde openarena.com."
+    },
+    {
+      "id": "assaultcube",
+      "name": "AssaultCube",
+      "origin": "Flatpak: AssaultCube",
+      "fedoraName": "AssaultCube",
+      "category": "Juegos",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Descarga desde assaultcube.cc."
+    },
+    {
+      "id": "urbanterror",
+      "name": "Urban Terror",
+      "origin": "Flatpak: Urban Terror",
+      "fedoraName": "Urban Terror",
+      "category": "Juegos",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Descarga desde urbanterror.info."
+    },
+    {
+      "id": "librequake",
+      "name": "LibreQuake",
+      "origin": "Flatpak: LibreQuake",
+      "fedoraName": "LibreQuake",
+      "category": "Juegos",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Descarga desde github.com/Shpoike/Quakespasm."
+    },
+    {
+      "id": "yamagi",
+      "name": "Yamagi Quake II",
+      "origin": "Flatpak: Yamagi Q2",
+      "fedoraName": "Yamagi Quake II",
+      "category": "Juegos",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Descarga desde yamagi.quakeone.com."
+    },
+    {
+      "id": "mednafen",
+      "name": "Mednafen / Mednaffe",
+      "origin": "APT: mednafen, mednaffe",
+      "fedoraName": "Mednafen / Mednaffe",
+      "category": "Juegos",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "mednafen"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "RetroArch cubre los mismos núcleos."
+    },
+    {
+      "id": "pokemmo",
+      "name": "PokéMMO Installer",
+      "origin": "pokemmo-installer.desktop",
+      "fedoraName": "PokéMMO Installer",
+      "category": "Juegos",
+      "action": "manual",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Pokemon MMO requiere descarga oficial y cuenta."
+    },
+    {
+      "id": "faugus",
+      "name": "Faugus Launcher",
+      "origin": "Flatpak: Faugus",
+      "fedoraName": "Faugus Launcher",
+      "category": "Juegos",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Launcher especifico de Linux para Windows; usa Lutris/Bottles."
+    },
+    {
+      "id": "wine-games",
+      "name": "WineCharm / WineZGUI / Lutris / Bottles",
+      "origin": "Flatpak: WineCharm, WineZGUI, Lutris, Bottles",
+      "fedoraName": "WineCharm / WineZGUI / Lutris / Bottles",
+      "category": "Juegos",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Usa Wine/Bottles/Lutris desde RPM Fusion si necesitas juegos de Windows."
+    },
+    {
+      "id": "homebrew",
+      "name": "Homebrew",
+      "origin": "Gestor usado por este script",
+      "fedoraName": "Homebrew",
+      "category": "Sistema",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Linuxbrew no es necesario en Fedora: dnf cubre estos paquetes."
+    },
+    {
+      "id": "stats",
+      "name": "Stats (monitor del sistema)",
+      "origin": "APT: cpu-x, hardinfo",
+      "fedoraName": "Stats (monitor del sistema)",
+      "category": "Sistema",
+      "action": "skip",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Stats es exclusivo de macOS; usa fastfetch, htop o btop."
+    },
+    {
+      "id": "fastfetch",
+      "name": "fastfetch",
+      "origin": "APT: fastfetch",
+      "fedoraName": "fastfetch",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "fastfetch"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "htop",
+      "name": "htop",
+      "origin": "APT: htop",
+      "fedoraName": "htop",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "htop"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "btop",
+      "name": "btop",
+      "origin": "APT: btop",
+      "fedoraName": "btop",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "btop"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "ncdu",
+      "name": "ncdu",
+      "origin": "APT: ncdu",
+      "fedoraName": "ncdu",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "ncdu"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "lsof",
+      "name": "lsof",
+      "origin": "APT: lsof",
+      "fedoraName": "lsof",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "lsof"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "p7zip",
+      "name": "7-Zip / p7zip",
+      "origin": "APT: 7zip, p7zip",
+      "fedoraName": "7-Zip / p7zip",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "p7zip",
+        "p7zip-plugins"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "rar",
+      "name": "RAR",
+      "origin": "APT: unrar, unar, rar",
+      "fedoraName": "RAR",
+      "category": "Sistema",
+      "action": "manual",
+      "sizeMB": 10,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "RAR de WinRAR requiere RPM Fusion Nonfree; usa 7z/p7zip para descomprimir."
+    },
+    {
+      "id": "unarchiver",
+      "name": "The Unarchiver",
+      "origin": "APT: unar, arj, lhasa",
+      "fedoraName": "The Unarchiver",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 30,
+      "dnf": [
+        "unar",
+        "unrar"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "xz",
+      "name": "xz-utils",
+      "origin": "APT: xz-utils",
+      "fedoraName": "xz-utils",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "xz"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "zstd",
+      "name": "zstd",
+      "origin": "APT: zstd",
+      "fedoraName": "zstd",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 10,
+      "dnf": [
+        "zstd"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "pixz",
+      "name": "pixz",
+      "origin": "APT: pixz",
+      "fedoraName": "pixz",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "pixz"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "zsync",
+      "name": "zsync",
+      "origin": "APT: zsync",
+      "fedoraName": "zsync",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "zsync"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "lhasa",
+      "name": "lhasa",
+      "origin": "APT: lhasa",
+      "fedoraName": "lhasa",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "lhasa"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "w3m",
+      "name": "w3m",
+      "origin": "APT: w3m",
+      "fedoraName": "w3m",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "w3m"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "lynx",
+      "name": "lynx",
+      "origin": "APT: lynx",
+      "fedoraName": "lynx",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 5,
+      "dnf": [
+        "lynx"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "elinks",
+      "name": "elinks",
+      "origin": "APT: elinks",
+      "fedoraName": "elinks",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "elinks"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Sin fórmula; equivalentes w3m y lynx."
+    },
+    {
+      "id": "mactex",
+      "name": "MacTeX",
+      "origin": "APT: texlive-latex-extra, texlive-xetex, TinyTeX",
+      "fedoraName": "MacTeX",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 3000,
+      "dnf": [
+        "texlive-scheme-full"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": true,
+      "notes": "TeX Live completo: muy grande. Usa --include-optional solo si lo necesitas."
+    },
+    {
+      "id": "aspell",
+      "name": "Aspell",
+      "origin": "APT: aspell-es",
+      "fedoraName": "Aspell",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "aspell",
+        "aspell-es"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Corrector ortográfico con diccionario español."
+    },
+    {
+      "id": "hunspell",
+      "name": "Hunspell",
+      "origin": "APT: hunspell-es, mythes-es, hyphen-es",
+      "fedoraName": "Hunspell",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 20,
+      "dnf": [
+        "hunspell",
+        "hunspell-es"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "tesseract",
+      "name": "Tesseract OCR",
+      "origin": "APT: tesseract-ocr-spa",
+      "fedoraName": "Tesseract OCR",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 60,
+      "dnf": [
+        "tesseract"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Instalar también tesseract-lang para español."
+    },
+    {
+      "id": "tesseract-lang",
+      "name": "Tesseract language data",
+      "origin": "APT: tesseract-ocr-spa",
+      "fedoraName": "Tesseract language data",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 200,
+      "dnf": [
+        "tesseract-langpack-spa"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": ""
+    },
+    {
+      "id": "rosetta",
+      "name": "Rosetta 2",
+      "origin": "Requisito opcional en Apple Silicon",
+      "fedoraName": "Rosetta 2",
+      "category": "Sistema",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "arm64",
+      "optional": false,
+      "notes": "Rosetta 2 es de macOS; Fedora ejecuta x86_64 de forma nativa o con qemu-user."
+    },
+    {
+      "id": "flatpak",
+      "name": "Flatpak / Flatseal / Warehouse",
+      "origin": "Flatpak y herramientas asociadas",
+      "fedoraName": "Flatpak / Flatseal / Warehouse",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": [
+        "flatpak"
+      ],
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Gestor de aplicaciones sandbox; el script configura Flathub automáticamente."
+    },
+    {
+      "id": "time-machine",
+      "name": "Time Machine",
+      "origin": "APT: timeshift, rsync-time-backup",
+      "fedoraName": "Time Machine",
+      "category": "Sistema",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Equivalente en Fedora: Snapper (Btrfs) o Timeshift desde COPR."
+    },
+    {
+      "id": "blanket-flatpak",
+      "name": "Flatseal",
+      "origin": "Flatpak: Flatseal",
+      "fedoraName": "Flatseal",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": "com.github.tchx84.Flatseal",
+      "arch": "any",
+      "optional": false,
+      "notes": "Flatseal gestiona permisos de aplicaciones Flatpak en cualquier escritorio."
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse",
+      "origin": "Flatpak: Warehouse",
+      "fedoraName": "Warehouse",
+      "category": "Sistema",
+      "action": "skip",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": null,
+      "arch": "any",
+      "optional": false,
+      "notes": "Gestor de Flatpaks especifico de GNOME; usa dnf/flatpak CLI o tu centro de software."
+    },
+    {
+      "id": "flatsweep",
+      "name": "Flatsweep",
+      "origin": "Flatpak: Flatsweep",
+      "fedoraName": "Flatsweep",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": "io.github.giantpinkrobots.flatsweep",
+      "arch": "any",
+      "optional": false,
+      "notes": "Limpia datos residuales de aplicaciones Flatpak."
+    },
+    {
+      "id": "linux-theme-store",
+      "name": "Linux Theme Store",
+      "origin": "Flatpak: Linux Theme Store",
+      "fedoraName": "Linux Theme Store",
+      "category": "Sistema",
+      "action": "install",
+      "sizeMB": 0,
+      "dnf": null,
+      "flatpak": "io.github.debasish_patra_1987.linuxthemestore",
+      "arch": "any",
+      "optional": false,
+      "notes": "Tematización de aplicaciones; los temas del sistema se gestionan según el escritorio elegido."
+    }
+  ]
+}

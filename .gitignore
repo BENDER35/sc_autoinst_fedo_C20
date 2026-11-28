@@ -1,0 +1,14 @@
+# Informes generados por el instalador
+*.log
+*.tsv
+informe*.json
+practica*.json
+instalacion*.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Temporales del sistema
+*.swp
+.DS_Store

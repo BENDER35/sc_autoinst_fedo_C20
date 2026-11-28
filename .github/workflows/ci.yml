@@ -1,0 +1,36 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar catálogo
+        run: |
+          python3 tools/verify_catalog.py app-catalog.json
+          jq -e '.schemaVersion == 1 and (.apps | length) == 206' app-catalog.json
+
+      - name: Comprobar documentación
+        run: |
+          for f in README.md LICENSE inventory-linux.json \
+                   docs/GUIA-DIDACTICA-ES.md docs/GUIDE-EN.md \
+                   docs/GUIDA-DIDACTICA-AST.md docs/MIRROR.md; do
+            test -s "$f" || { echo "Falta $f" >&2; exit 1; }
+          done
+
+      - name: Sintaxis y modo lista
+        run: |
+          bash -n autoinstall_fedora.sh
+          bash -n tools/inventory_linux.sh
+          ./autoinstall_fedora.sh --list | head -5
+          ./autoinstall_fedora.sh --dry-run --no-verify --reserve-gb 10 | tail -5
