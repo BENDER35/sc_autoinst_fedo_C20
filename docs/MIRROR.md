@@ -78,8 +78,44 @@ Ambos hashes deben ser idénticos.
 
 ## Estado de la verificación
 
-Pendiente de ejecutar: creación de repositorios, secrets, push de prueba en
-cada dirección y comparación final de hashes.
+- [x] Repositorios creados en GitHub y GitLab
+- [x] Workflow de GitHub instalado
+- [x] Pipeline de GitLab instalado
+- [x] `GL_TOKEN` configurado como secreto de GitHub Actions
+- [x] `GH_TOKEN` configurado como variable enmascarada y protegida de GitLab CI
+- [x] Push de prueba GitHub → GitLab
+- [x] Push de prueba GitLab → GitHub
+- [x] Hashes finales iguales en `main`
+
+### Resultado de las pruebas (28 de noviembre de 2026)
+
+| Prueba | Commit | Trabajo | Resultado |
+|---|---|---|---|
+| GitHub → GitLab | `d83beef` — `test: verificar mirror github -> gitlab` | GitHub Actions `46110127178` | ✅ Commit replicado en GitLab; marker `4c40633` añadido a ambos lados. |
+| GitLab → GitHub | `de797f7` — `test: verificar mirror gitlab -> github` | GitLab CI `3125862473` | ✅ Commit replicado en GitHub; GitHub Actions `46110213707` añadió el marker `105fb1c` a ambos lados. |
+
+La primera ejecución del workflow (`46110015420`) falló porque se lanzó antes
+de que el secreto `GL_TOKEN` existiera; se reintentó una vez creado el secreto
+y terminó correctamente.
+
+Comprobación final:
+
+```console
+$ git fetch origin main && git fetch gitlab main
+$ echo "GitHub : $(git rev-parse origin/main)"
+GitHub : 105fb1cd6280ad1cf1eb356402211e98564d6878
+$ echo "GitLab : $(git rev-parse gitlab/main)"
+GitLab : 105fb1cd6280ad1cf1eb356402211e98564d6878
+```
+
+**ESPEJO OK**: `origin/main` y `gitlab/main` apuntan al mismo commit.
+
+### Trazas de prueba
+
+```text
+2026-11-28T05:00:45+01:00 prueba github -> gitlab
+2026-11-28T05:01:20+01:00 prueba gitlab -> github
+```
 
 ## Recuperación
 
