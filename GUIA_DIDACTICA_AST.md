@@ -1,0 +1,66 @@
+# Guía didáctica: Autoinstalador Ubuntu → Fedora (`sc_autoinst_fedo_C20`)
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Oxetivu
+
+Aprender a usar `autoinstall_fedora.sh` pasu a pasu, entender cada opción y comprobar el resultáu.
+
+## Antes d’empezar
+
+Instala en Fedora Linux les aplicaciones que estaban presentes en esti equipo (Ubuntu 26.04.1 LTS), usando equivalentes nativos cuando l’ paquete original non existe. non depende del entorno de escritorio: funciona igual en GNOME, KDE Plasma, XFCE, LXQt, sway, i3 o desde una terminal sin interfaz
+
+## Pasu 1. Preparar l’entornu
+
+```bash
+git clone https://github.com/BENDER35/sc_autoinst_fedo_C20.git
+cd sc_autoinst_fedo_C20
+chmod +x autoinstall_fedora.sh
+```
+
+## Pasu 2. Probar de forma segura
+
+Executa primero l’ayuda o’l modo simulación (si esiste) y llee la salida:
+
+```bash
+./autoinstall_fedora.sh --help
+```
+
+## Pasu 3. Executar un casu real
+
+```bash
+./autoinstall_fedora.sh --list
+./autoinstall_fedora.sh --dry-run --report prueba
+./autoinstall_fedora.sh --yes --report instalacion
+./autoinstall_fedora.sh --category Navegacion,Comunicacion --dry-run
+./autoinstall_fedora.sh --include-optional --enable-rpmfusion --dry-run
+./autoinstall_fedora.sh --volume /mnt/datos --reserve-gb 30 --strict-space --dry-run
+```
+
+## Pasu 4. Comprobar
+
+- Mira los ficheros xeneraos y la salida de terminal.
+- Usa `git status` pa confirmar que nun hai cambeos inesperaos.
+- Si da fallu, vuelve executar con `--help` y revisa los requisitos.
+
+## Exercicios
+
+1. Executa el script con cada opción principal y anota les diferencies.
+2. Cambia un parámetru y esplica cómo cambia’l resultáu.
+3. Restaura l’estáu inicial con `git checkout -- .`.
+
+## Problemes habituales
+
+| Síntoma | Aición |
+|---|---|
+| `Permission denied` | `chmod +x autoinstall_fedora.sh` |
+| Falta un módulu de Python | `python3 -m pip install <módulu>` |
+| L’espeyu nun sincroniza | Comprueba los secretos `GITLAB_TOKEN` / `GH_TOKEN` |
+
+## Glosariu
+
+- **script**: ficheru con instrucciones pa automatizar una xera.
+- **espeyu**: copia idéntica del repositoriu n’otra plataforma.
+- **dry-run**: simulación que nun cambia nada.
+
+Pa más contestu: Instala en Fedora Linux las aplicaciones que estaban presentes en este equipo (Ubuntu 26.04.1 LTS), usando equivalentes nativos cuando el paquete original no existe. No depende del entorno de escritorio: funciona igual en GNOME, KDE Plasma, XFCE, LXQt, sway, i3 o desde una terminal sin interfaz.

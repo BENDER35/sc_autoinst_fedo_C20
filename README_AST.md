@@ -1,0 +1,56 @@
+# Autoinstalador Ubuntu → Fedora (`sc_autoinst_fedo_C20`)
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+> Documentación en castellán, inglés y bable/asturianu.
+
+## Descripción
+
+Instala en Fedora Linux les aplicaciones que estaban presentes en esti equipo (Ubuntu 26.04.1 LTS), usando equivalentes nativos cuando l’ paquete original non existe. non depende del entorno de escritorio: funciona igual en GNOME, KDE Plasma, XFCE, LXQt, sway, i3 o desde una terminal sin interfaz
+
+## Ficheros principales
+
+- `autoinstall_fedora.sh`
+- `tools/inventory_linux.sh`
+- `tools/verify_catalog.py`
+
+
+## Requisitos
+
+- Git y un terminal con Bash (Linux, macOS o WSL).
+- Python 3 o PowerShell, según el script.
+- Permisos d’execución: `chmod +x *.sh`.
+
+## Instalación
+
+```bash
+git clone https://github.com/BENDER35/sc_autoinst_fedo_C20.git
+cd sc_autoinst_fedo_C20
+chmod +x *.sh scripts/*.sh 2>/dev/null || true
+```
+
+## Usu
+
+```bash
+./autoinstall_fedora.sh --list
+./autoinstall_fedora.sh --dry-run --report prueba
+./autoinstall_fedora.sh --yes --report instalacion
+./autoinstall_fedora.sh --category Navegacion,Comunicacion --dry-run
+./autoinstall_fedora.sh --include-optional --enable-rpmfusion --dry-run
+./autoinstall_fedora.sh --volume /mnt/datos --reserve-gb 30 --strict-space --dry-run
+```
+
+Usa siempres `--help` pa ver les opciones reales.
+
+## Espeyu automáticu
+
+Sincronización bidireccional GitHub ↔ GitLab con GitHub Actions y GitLab CI. Los tokens guárden(se) como secretos (`GITLAB_TOKEN` en GitHub, `GH_TOKEN` en GitLab).
+
+- GitHub: `BENDER35/sc_autoinst_fedo_C20`
+- GitLab: `BENDER_5000/sc_autoinst_fedo_C20`
+
+Pa forzar una sincronización manual, executa `scripts/mirror-to-gitlab.sh` o `scripts/mirror-to-github.sh`.
+
+## Llicencia
+
+Mira el ficheru `LICENSE` del repositoriu.

@@ -1,0 +1,66 @@
+# Didactic guide: Autoinstalador Ubuntu → Fedora (`sc_autoinst_fedo_C20`)
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Goal
+
+Learn how to use `autoinstall_fedora.sh` step by step, understand each option and verify the result.
+
+## Before you start
+
+Instala en Fedora Linux las aplicaciones que estaban presentes en este equipo (Ubuntu 26.04.1 LTS), usando equivalentes nativos cuando el paquete original no existe. No depende del entorno de escritorio: funciona igual en GNOME, KDE Plasma, XFCE, LXQt, sway, i3 o desde una terminal sin interfaz
+
+## Step 1. Prepare the environment
+
+```bash
+git clone https://github.com/BENDER35/sc_autoinst_fedo_C20.git
+cd sc_autoinst_fedo_C20
+chmod +x autoinstall_fedora.sh
+```
+
+## Step 2. Test safely
+
+Run the help or dry-run mode first (if available) and read the output:
+
+```bash
+./autoinstall_fedora.sh --help
+```
+
+## Step 3. Run a real case
+
+```bash
+./autoinstall_fedora.sh --list
+./autoinstall_fedora.sh --dry-run --report prueba
+./autoinstall_fedora.sh --yes --report instalacion
+./autoinstall_fedora.sh --category Navegacion,Comunicacion --dry-run
+./autoinstall_fedora.sh --include-optional --enable-rpmfusion --dry-run
+./autoinstall_fedora.sh --volume /mnt/datos --reserve-gb 30 --strict-space --dry-run
+```
+
+## Step 4. Verify
+
+- Check the generated files and terminal output.
+- Run `git status` to confirm no unexpected changes.
+- If something fails, rerun with `--help` and review the requirements.
+
+## Exercises
+
+1. Run the script with each main option and note the differences.
+2. Change one parameter and explain how the result changes.
+3. Restore the initial state with `git checkout -- .`.
+
+## Troubleshooting
+
+| Symptom | Action |
+|---|---|
+| `Permission denied` | `chmod +x autoinstall_fedora.sh` |
+| Missing Python module | `python3 -m pip install <module>` |
+| Mirror not syncing | Check `GITLAB_TOKEN` / `GH_TOKEN` secrets |
+
+## Glossary
+
+- **script**: file with instructions to automate a task.
+- **mirror**: identical copy of the repository on another platform.
+- **dry-run**: simulation that changes nothing.
+
+For more context: Instala en Fedora Linux las aplicaciones que estaban presentes en este equipo (Ubuntu 26.04.1 LTS), usando equivalentes nativos cuando el paquete original no existe. No depende del entorno de escritorio: funciona igual en GNOME, KDE Plasma, XFCE, LXQt, sway, i3 o desde una terminal sin interfaz.
