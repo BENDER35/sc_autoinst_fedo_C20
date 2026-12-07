@@ -1,4 +1,9 @@
-# Autoinstalador Ubuntu → Fedora (`sc_autoinst_fedo_C20`)
+# Mirror Status
+- GitHub: https://github.com/BENDER35/sc_autoinst_fedo_C20
+- GitLab: https://gitlab.com/BENDER_5000/sc_autoinst_fedo_C20
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 Instala en **Fedora Linux** las aplicaciones que estaban presentes en este
 equipo (Ubuntu 26.04.1 LTS), usando equivalentes nativos cuando el paquete
